@@ -96,16 +96,58 @@
       <li>Device information (device type, operating system)</li>
       <li>Push notification tokens</li>
       <li>Availability status and timestamps</li>
+      <li>Basic call details (who was on a call, when it started and ended, and how long it lasted)</li>
+      <li>Your plan (free or Premium)</li>
+      <li>Crash reports from the app (see "Crash Reports" below)</li>
     </ul>
 
     <h3>Location Information</h3>
     <p>If you enable the Auto Porch Light feature, we access your device's location to determine when you arrive home. This location data is processed locally on your device and is NOT transmitted to or stored on our servers. You can disable location access at any time through your device settings.</p>
 
     <h3>Google Calendar Access</h3>
-    <p>If you enable Calendar sync, we access your Google Calendar using read-only permissions solely to check your free/busy status. We do not read, store, or share your calendar event details. No calendar data is stored on our servers.</p>
+    <p>Calendar sync is optional. If you connect Google Calendar, we ask Google for one read-only permission: to see whether you are free or busy. We cannot see, and do not read, store, or share, your event titles, descriptions, locations, or attendees.</p>
+    <p>To keep your light in step with your calendar even when the app is closed, our server checks your free/busy status about every 5 minutes. To do that, we store on our servers:</p>
+    <ul>
+      <li>A Google access key (called an OAuth "refresh token") that lets our server keep checking your free/busy status, along with the permission it covers and the time you connected</li>
+      <li>The email address of the Google account you connected</li>
+      <li>Whether your calendar shows you as busy right now (a simple yes or no)</li>
+    </ul>
+    <p>Each check uses a short-lived Google access token that is used once and not stored. We do not keep a history of your free/busy times.</p>
+    <p><strong>How to disconnect.</strong> You can stop Calendar sync in two ways:</p>
+    <ul>
+      <li><strong>In the app:</strong> open the Calendar sync screen and tap Disconnect. This deletes the stored refresh token and the connected email address from our servers, clears your busy status, and signs that Google account out of Porch Light on your device.</li>
+      <li><strong>In your Google Account:</strong> go to <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> and remove Porch Light's access. The key we hold stops working right away. Disconnecting in the app does not remove Porch Light from that Google list, and removing access at Google does not delete the key from our servers, so do both if you want every trace gone.</li>
+    </ul>
+    <p>Deleting your Porch Light account also deletes the stored token, the connected email address, and your busy status.</p>
+
+    <h3>Phone Verification and Text Messages</h3>
+    <p>We use Twilio to send text messages in two situations:</p>
+    <ul>
+      <li><strong>Verification codes.</strong> When you verify your phone number, Twilio sends a 6-digit code by text (or reads it to you in a phone call, if you choose that). We share your phone number with Twilio to do this. We keep the pending request for up to 10 minutes, save your verified number on your profile, and keep a short-term count of how many codes were sent to an account and a number so we can block abuse. We never store the code itself.</li>
+      <li><strong>Light texts.</strong> People who do not use the app can choose to get a text when a friend's porch light turns on. You join only by texting LIGHT and your friend's code to our number; nobody can sign you up. We store your phone number, whose light you follow, when you joined, and when we last texted you. We send at most one text per week for each light you follow, and only during daytime hours.</li>
+    </ul>
+    <p><strong>Opting out of texts.</strong> Reply STOP to any Porch Light text to stop all light texts, or STOP followed by a friend's first name to stop following just that friend. When you no longer follow anyone, we delete your number from the light-text list. Reply LIGHT at any time to see whose light is on. Message and data rates may apply.</p>
+    <p>Knocks are delivered as push notifications and calls, not as text messages.</p>
+
+    <h3>Contacts</h3>
+    <p>Porch Light does not upload, copy, or scan your address book. When you choose to add a friend from your phone, your phone's own contact picker opens and you tap one person. On Android we ask for Contacts permission first, because Android requires it to read the number you picked; on iPhone no Contacts permission is needed.</p>
+    <p>For the one person you pick, we save their name and phone number to your account so they appear in your friends list and you can call, text, or invite them. The number is stored as it is (not hashed). Their contact photo may be shown on screen but is not saved. You can remove that friend at any time, which deletes the entry. If you choose to save the Porch Light phone number to your contacts, that is saved on your phone only.</p>
+
+    <h3>Calls</h3>
+    <p>Calls made inside the app (voice, optional video if you turn your camera on, and group rooms) run through LiveKit, a real-time audio and video service. Your audio and video pass through LiveKit's servers while the call is live. LiveKit receives your Porch Light user ID and display name so it can connect you to the right people. Calls that ring a regular phone number are connected by Twilio. We do not record calls.</p>
+
+    <h3>Purchases and Subscriptions</h3>
+    <p>If you buy Porch Light Premium, the payment is handled by Apple or Google. We never see or store your card details. We use RevenueCat to keep track of who has an active subscription. RevenueCat receives your Porch Light user ID and your purchase and subscription status from the app store, and tells us whether your plan is active. We store only your plan (free or Premium) on your account. You can cancel or change a subscription in your App Store or Google Play subscription settings.</p>
+
+    <h3>Voice Feedback</h3>
+    <p>If you send feedback from the app, we collect what you type, the feedback type, and your name, email address, and user ID. If you choose to record a voice note (up to 10 minutes), the recording is sent with it. Nothing is uploaded until you tap Send, and you can delete the recording before sending. Feedback, including any voice note, is stored in our database and emailed to our team so we can respond. It is kept until you ask us to delete it, which you can do at any time by emailing us.</p>
+
+    <h3>Crash Reports</h3>
+    <p>The mobile app includes Firebase Crashlytics (Google). If the app crashes, Crashlytics automatically sends us a report with technical details such as your device model, operating system version, app version, what the app was doing when it crashed, and an identifier for that app installation. We use this only to find and fix bugs. We do not add your name, email address, or phone number to crash reports.</p>
 
     <h3>Website</h3>
     <p>If you submit feedback or sign up to volunteer through our website, we collect what you type (such as your name, phone number, or Instagram handle). We also store a hashed version of your IP address for a short time to prevent spam and limit repeat submissions. You can ask us to delete your submission at any time by emailing us. Our website also uses Google Analytics cookies to count visits and see how people use the site.</p>
+    <p><strong>Opting out of Google Analytics.</strong> You can block or delete cookies in your browser settings, or install the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics Opt-out Browser Add-on</a>, which stops Google Analytics from collecting your visits on any website.</p>
 
     <h2>How We Use Your Information</h2>
     <p>We use the information we collect to:</p>
@@ -115,15 +157,23 @@
       <li>Send push notifications when friends are available or knocking</li>
       <li>Display your availability status to your friends</li>
       <li>Respond to your feedback and support requests</li>
+      <li>Verify your phone number and send the texts you have signed up for</li>
+      <li>Turn your light off while your calendar shows you as busy, if you connect Google Calendar</li>
+      <li>Keep track of Premium subscriptions</li>
+      <li>Find and fix crashes</li>
     </ul>
 
     <h2>Third-Party Services</h2>
     <p>Porch Light uses the following third-party services:</p>
     <ul>
       <li><strong>Firebase (Google)</strong> - for user authentication, real-time database storage, and cloud functions. <a href="https://firebase.google.com/support/privacy">Privacy policy</a></li>
-      <li><strong>Twilio</strong> - to facilitate phone calls between users. <a href="https://www.twilio.com/legal/privacy">Privacy policy</a></li>
+      <li><strong>Firebase Crashlytics (Google)</strong> - to collect app crash reports so we can fix bugs. <a href="https://firebase.google.com/support/privacy">Privacy policy</a></li>
+      <li><strong>Twilio</strong> - to connect phone calls between users, send phone verification codes, and send and receive light texts. <a href="https://www.twilio.com/legal/privacy">Privacy policy</a></li>
+      <li><strong>LiveKit</strong> - to carry live audio and video for calls made inside the app. <a href="https://livekit.io/legal/privacy-policy">Privacy policy</a></li>
+      <li><strong>RevenueCat</strong> - to manage Premium subscriptions and confirm what your plan includes. <a href="https://www.revenuecat.com/privacy">Privacy policy</a></li>
+      <li><strong>Apple App Store and Google Play</strong> - to process subscription payments.</li>
       <li><strong>Expo Push Notifications</strong> - to deliver notifications. <a href="https://expo.dev/privacy">Privacy policy</a></li>
-      <li><strong>Google Calendar API</strong> - to check free/busy status for availability detection. <a href="https://policies.google.com/privacy">Privacy policy</a></li>
+      <li><strong>Google Calendar API</strong> - to check free/busy status for availability detection, if you connect your calendar. <a href="https://policies.google.com/privacy">Privacy policy</a></li>
       <li><strong>Eventbrite</strong> - to handle event RSVPs on our website. <a href="https://www.eventbrite.com/help/en-us/articles/460838/eventbrite-privacy-policy/">Privacy policy</a></li>
       <li><strong>Google Fonts</strong> - to display fonts on our website. <a href="https://policies.google.com/privacy">Privacy policy</a></li>
       <li><strong>Google Analytics</strong> - to count visits and see how people use our website. <a href="https://policies.google.com/privacy">Privacy policy</a></li>
@@ -139,8 +189,11 @@
       <li>Call recordings or conversation content</li>
       <li>Call history or logs beyond basic connection metadata</li>
       <li>Location data on our servers</li>
-      <li>Calendar event details</li>
+      <li>Calendar event details or a history of your free/busy times</li>
+      <li>Your address book</li>
+      <li>Payment card details</li>
     </ul>
+    <p>The only audio we keep is a voice note you choose to record and send to us as feedback.</p>
 
     <h2>Data Sharing and Disclosure</h2>
     <p>We do NOT sell, rent, or trade your personal information to third parties.</p>
@@ -159,7 +212,12 @@
       <li>Delete your account and associated data</li>
       <li>Opt out of push notifications through your device settings</li>
       <li>Disable location services through your device settings</li>
-      <li>Revoke Google Calendar access at any time</li>
+      <li>Disconnect Google Calendar at any time, in the app or in your Google Account (see "Google Calendar Access" above)</li>
+      <li>Stop light texts by replying STOP</li>
+      <li>Turn off Contacts access through your device settings</li>
+      <li>Cancel a subscription in your App Store or Google Play settings</li>
+      <li>Ask us to delete feedback or voice notes you sent</li>
+      <li>Opt out of Google Analytics on our website (see "Website" above)</li>
     </ul>
 
     <h2>Children's Privacy</h2>
